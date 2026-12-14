@@ -42,7 +42,9 @@ cd ios
 P12_PASSWORD='the-p12-password' ./sign-ipa.sh /path/to/cert.p12 /path/to/profile.mobileprovision build/CastDeskRemote-unsigned.ipa
 ```
 
-Install `ios/build/CastDeskRemote-unsigned-signed.ipa` with the signer you already use. Keep the `.p12` and the `.mobileprovision` on your machine. The password is read from `P12_PASSWORD` and is not stored in this repository.
+Install `ios/build/CastDeskRemote-unsigned-signed.ipa`, or upload `ios/build/CastDeskRemote-unsigned.ipa` to KravaSigner and sign it for UDID `00008150-000E2D483E42401C`. On that page, check Match provisioning identifier so the bundle id stays `app.huckleberry924.eggplant2517`.
+
+Pair the development `.p12` with the development profile, or the distribution `.p12` with the distribution profile. Both profiles include that iPhone. `sign-ipa.sh` keeps the debugger entitlement only when the profile is a development profile. The password is read from `P12_PASSWORD` and is not stored in this repository. Keep the `.p12` and the `.mobileprovision` on your machine.
 
 On Linux, `sign-ipa.sh` uses [zsign](https://github.com/zhlynn/zsign) when it is installed. On a Mac it uses `codesign` and a temporary keychain.
 

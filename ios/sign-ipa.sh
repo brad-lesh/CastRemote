@@ -43,21 +43,36 @@ if [[ ! -f "$P12" || ! -f "$PROFILE" || ! -f "$IPA" ]]; then
 fi
 
 EXPECTED="8285PAZVAJ.app.huckleberry924.eggplant2517"
-python3 - "$PROFILE" "$EXPECTED" << 'PY'
+ENTITLEMENTS=$(mktemp)
+trap 'rm -f "$ENTITLEMENTS"' EXIT
+python3 - "$PROFILE" "$EXPECTED" "$ENTITLEMENTS" << 'PY'
 import plistlib, subprocess, sys
-profile, expected = sys.argv[1], sys.argv[2]
+profile, expected, dest = sys.argv[1], sys.argv[2], sys.argv[3]
 raw = subprocess.check_output(
     ["openssl", "smime", "-inform", "der", "-verify", "-noverify", "-in", profile],
     stderr=subprocess.DEVNULL,
 )
-app_id = plistlib.loads(raw)["Entitlements"]["application-identifier"]
+plist = plistlib.loads(raw)
+source = plist["Entitlements"]
+app_id = source["application-identifier"]
 if app_id != expected:
     raise SystemExit(f"This profile is for {app_id}. Cast Desk Remote is {expected}.")
-print(f"Profile matches {app_id}")
+ents = {
+    "application-identifier": app_id,
+    "com.apple.developer.team-identifier": source["com.apple.developer.team-identifier"],
+}
+if source.get("get-task-allow") is True:
+    ents["get-task-allow"] = True
+groups = source.get("keychain-access-groups")
+if groups:
+    ents["keychain-access-groups"] = groups
+with open(dest, "wb") as handle:
+    plistlib.dump(ents, handle)
+kind = "development" if ents.get("get-task-allow") else "distribution"
+print(f"Profile matches {app_id} ({kind})")
 PY
 
 cd "$SCRIPT_DIR"
-ENTITLEMENTS="$SCRIPT_DIR/CastDeskRemote/CastDeskRemote.entitlements"
 
 if command -v zsign >/dev/null 2>&1; then
   zsign -f -k "$P12" -p "$P12_PASSWORD" -m "$PROFILE" -e "$ENTITLEMENTS" -o "$OUT" "$IPA"
@@ -75,6 +90,7 @@ KEYCHAIN="$WORKDIR/sign.keychain-db"
 cleanup() {
   security delete-keychain "$KEYCHAIN" >/dev/null 2>&1 || true
   rm -rf "$WORKDIR"
+  rm -f "$ENTITLEMENTS"
 }
 trap cleanup EXIT
 
