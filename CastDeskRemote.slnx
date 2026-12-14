@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/CastDeskRemote.Core/CastDeskRemote.Core.csproj" />
+    <Project Path="src/CastDeskRemote/CastDeskRemote.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/CastDeskRemote.Tests/CastDeskRemote.Tests.csproj" />
+  </Folder>
+</Solution>

@@ -1,0 +1,194 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="CastDeskRemote.MainWindow"
+        Title="Cast Desk Remote"
+        Width="1080"
+        Height="900"
+        MinWidth="980"
+        MinHeight="820"
+        Background="#0E1216"
+        FontFamily="Inter, Segoe UI, sans-serif"
+        WindowStartupLocation="CenterScreen">
+    <Window.Resources>
+        <ControlTheme x:Key="PadButton" TargetType="Button">
+            <Setter Property="Background" Value="#E6E1D6" />
+            <Setter Property="Foreground" Value="#1B1E19" />
+            <Setter Property="CornerRadius" Value="16" />
+            <Setter Property="FontSize" Value="15" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Padding" Value="4" />
+            <Setter Property="HorizontalContentAlignment" Value="Center" />
+            <Setter Property="VerticalContentAlignment" Value="Center" />
+            <Setter Property="Focusable" Value="False" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Template">
+                <ControlTemplate>
+                    <Border Background="{TemplateBinding Background}"
+                            CornerRadius="{TemplateBinding CornerRadius}">
+                        <ContentPresenter Content="{TemplateBinding Content}"
+                                          HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                          VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                                          Foreground="{TemplateBinding Foreground}" />
+                    </Border>
+                </ControlTemplate>
+            </Setter>
+            <Style Selector="^:pointerover">
+                <Setter Property="Background" Value="#F8F5EF" />
+            </Style>
+            <Style Selector="^:pressed">
+                <Setter Property="Background" Value="#B7CDB4" />
+            </Style>
+            <Style Selector="^:disabled">
+                <Setter Property="Opacity" Value="0.4" />
+            </Style>
+        </ControlTheme>
+        <ControlTheme x:Key="OkButton" TargetType="Button" BasedOn="{StaticResource PadButton}">
+            <Setter Property="Background" Value="#24312B" />
+            <Setter Property="Foreground" Value="#F4F7F4" />
+            <Setter Property="FontSize" Value="18" />
+            <Style Selector="^:pointerover">
+                <Setter Property="Background" Value="#31423A" />
+            </Style>
+            <Style Selector="^:pressed">
+                <Setter Property="Background" Value="#3E6B52" />
+            </Style>
+        </ControlTheme>
+    </Window.Resources>
+    <Window.Styles>
+        <Style Selector="Border.card">
+            <Setter Property="Background" Value="#171C21" />
+            <Setter Property="CornerRadius" Value="18" />
+            <Setter Property="Padding" Value="16" />
+            <Setter Property="BorderBrush" Value="#2C353C" />
+            <Setter Property="BorderThickness" Value="1" />
+        </Style>
+        <Style Selector="TextBlock.kicker">
+            <Setter Property="Foreground" Value="#93A099" />
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="FontWeight" Value="Bold" />
+            <Setter Property="Margin" Value="0,0,0,8" />
+        </Style>
+    </Window.Styles>
+
+    <DockPanel Margin="22">
+        <StackPanel DockPanel.Dock="Top" Spacing="0" Margin="0,0,0,16">
+            <TextBlock Text="Cast Desk Remote" FontSize="28" FontWeight="SemiBold" Foreground="#F2F5F3" />
+            <Border Height="3" Width="52" HorizontalAlignment="Left" Background="#C6A15A" CornerRadius="2" Margin="0,10,0,10" />
+            <TextBlock Text="This PC becomes the Bluetooth remote for a Chromecast with Google TV, including a factory unit that is not on Wi-Fi yet."
+                       FontSize="14" Foreground="#A8B3AC" TextWrapping="Wrap" />
+        </StackPanel>
+
+        <Border DockPanel.Dock="Bottom" Classes="card" Margin="0,16,0,0">
+            <StackPanel Spacing="10">
+                <Grid ColumnDefinitions="*,Auto">
+                    <TextBlock Classes="kicker" Text="WI-FI PASSWORD OR SEARCH" Margin="0" VerticalAlignment="Center" />
+                    <CheckBox x:Name="HideBox" Grid.Column="1" Content="Hide characters" />
+                </Grid>
+                <TextBox x:Name="PasswordBox"
+                         PlaceholderText="Type the Wi-Fi password, then send it"
+                         FontSize="16"
+                         MinHeight="44" />
+                <Grid ColumnDefinitions="2*,*,*" >
+                    <Button x:Name="SendButton" Content="Send to Chromecast" MinHeight="44" Margin="0,0,8,0" />
+                    <Button x:Name="BackspaceButton" Grid.Column="1" Content="Backspace on TV" MinHeight="44" Margin="0,0,8,0" />
+                    <Button x:Name="OkTvButton" Grid.Column="2" Content="OK on TV" MinHeight="44" />
+                </Grid>
+                <TextBlock x:Name="SendStatus"
+                           Text="Open the password field on the TV with OK, then send. Characters go out as a US keyboard."
+                           Foreground="#A8B3AC"
+                           TextWrapping="Wrap" />
+            </StackPanel>
+        </Border>
+
+        <Grid ColumnDefinitions="420,*">
+                <Grid Grid.Column="0" RowDefinitions="Auto,*,Auto" Margin="0,0,16,0">
+                        <Border Grid.Row="0" Classes="card">
+                            <StackPanel Spacing="10">
+                                <TextBlock Classes="kicker" Text="LINK" Margin="0" />
+                                <StackPanel Orientation="Horizontal" Spacing="10">
+                                    <Ellipse x:Name="StatusDot" Width="10" Height="10" Fill="#8E9992" VerticalAlignment="Center" />
+                                    <TextBlock x:Name="StatusTitle" Text="Remote is off" FontSize="18" FontWeight="SemiBold" Foreground="#F2F5F3" />
+                                </StackPanel>
+                                <TextBlock x:Name="StatusDetail" Text="Checking Bluetooth." Foreground="#C5D0C9" TextWrapping="Wrap" MaxHeight="68" />
+                                <TextBlock x:Name="PcLine" Foreground="#C5D0C9" TextWrapping="Wrap" />
+                                <TextBlock x:Name="HostLine" Text="No device has subscribed yet." Foreground="#C5D0C9" TextWrapping="Wrap" />
+                                <Button x:Name="StartButton" Content="Start remote" HorizontalAlignment="Stretch" MinHeight="44" />
+                                <CheckBox x:Name="EncryptBox" IsChecked="True" Content="Require encrypted pairing" />
+                            </StackPanel>
+                        </Border>
+
+                        <Border Grid.Row="1" Classes="card" Margin="0,12,0,12" MinHeight="168">
+                            <DockPanel>
+                                <TextBlock DockPanel.Dock="Top" Classes="kicker" Text="HOW TO PAIR" Margin="0,0,0,8" />
+                                <ScrollViewer HorizontalScrollBarVisibility="Disabled">
+                                <TextBlock Foreground="#D5DDD8" TextWrapping="Wrap" FontSize="13" LineHeight="20"
+                                           Text="1. Plug in the Chromecast and select its HDMI input. Wait until the TV is looking for a remote.&#10;&#10;2. Click Start remote. If Windows asks to allow a Bluetooth pairing, accept it.&#10;&#10;3. When the status says the Chromecast is connected, use the pad. With this window in front, the arrow keys, Enter, Esc, and Backspace do the same thing, unless the password box is selected.&#10;&#10;4. For Wi-Fi, highlight the password field on the TV and press OK. Type the password below, then Send to Chromecast.&#10;&#10;5. If the Chromecast never connects, close the app, open it again, turn off encrypted pairing, click Start remote, and power-cycle the Chromecast.&#10;&#10;The small button on the Chromecast, beside the HDMI plug, opens pairing again if setup has moved past that screen. Volume here is the Chromecast's own volume. Many TVs follow it over HDMI-CEC. Infrared TV power and volume stay on the TV's own remote. Voice search is not part of this remote." />
+                                </ScrollViewer>
+                            </DockPanel>
+                        </Border>
+
+                        <Border Grid.Row="2" Classes="card">
+                            <StackPanel Spacing="8">
+                                <TextBlock Classes="kicker" Text="ACTIVITY" Margin="0" />
+                                <TextBox x:Name="LogBox"
+                                         IsReadOnly="True"
+                                         AcceptsReturn="True"
+                                         TextWrapping="Wrap"
+                                         FontFamily="Cascadia Mono, Consolas, DejaVu Sans Mono, monospace"
+                                         FontSize="12"
+                                         Height="96"
+                                         Background="#101418"
+                                         Foreground="#C9D4CC"
+                                         BorderThickness="0" />
+                            </StackPanel>
+                        </Border>
+                </Grid>
+
+                <Border Grid.Column="1"
+                        Width="320"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Center"
+                        Background="#F4F1EA"
+                        BorderBrush="#D9D3C7"
+                        BorderThickness="1"
+                        CornerRadius="36"
+                        Padding="18,16"
+                        BoxShadow="0 16 40 0 #80000000">
+                    <StackPanel Spacing="8">
+                        <Button x:Name="PowerButton" Theme="{StaticResource PadButton}" Content="Power" Width="96" Height="36" HorizontalAlignment="Center" />
+                        <Grid ColumnDefinitions="*,*" Height="42">
+                            <Button x:Name="BackButton" Theme="{StaticResource PadButton}" Content="Back" Margin="0,0,6,0" />
+                            <Button x:Name="HomeButton" Theme="{StaticResource PadButton}" Content="Home" Grid.Column="1" Margin="6,0,0,0" />
+                        </Grid>
+                        <Grid Width="220" Height="188" HorizontalAlignment="Center" RowDefinitions="58,72,58" ColumnDefinitions="58,104,58">
+                            <Button x:Name="UpButton" Theme="{StaticResource PadButton}" Content="▲" Grid.Column="1" Margin="4" />
+                            <Button x:Name="LeftButton" Theme="{StaticResource PadButton}" Content="◀" Grid.Row="1" Margin="0,4,4,4" />
+                            <Button x:Name="OkButton" Theme="{StaticResource OkButton}" Content="OK" Grid.Row="1" Grid.Column="1" Margin="4" />
+                            <Button x:Name="RightButton" Theme="{StaticResource PadButton}" Content="▶" Grid.Row="1" Grid.Column="2" Margin="4,4,0,4" />
+                            <Button x:Name="DownButton" Theme="{StaticResource PadButton}" Content="▼" Grid.Row="2" Grid.Column="1" Margin="4" />
+                        </Grid>
+                        <Grid ColumnDefinitions="*,*,*" Height="42">
+                            <Button x:Name="VolumeDownButton" Theme="{StaticResource PadButton}" Content="Vol -" Margin="0,0,6,0" />
+                            <Button x:Name="MuteButton" Theme="{StaticResource PadButton}" Content="Mute" Grid.Column="1" Margin="0,0,6,0" />
+                            <Button x:Name="VolumeUpButton" Theme="{StaticResource PadButton}" Content="Vol +" Grid.Column="2" />
+                        </Grid>
+                        <Grid ColumnDefinitions="*,*,*" Height="42">
+                            <Button x:Name="RewindButton" Theme="{StaticResource PadButton}" Content="Rewind" Margin="0,0,6,0" FontSize="13" />
+                            <Button x:Name="PlayButton" Theme="{StaticResource PadButton}" Content="Play" Grid.Column="1" Margin="0,0,6,0" />
+                            <Button x:Name="ForwardButton" Theme="{StaticResource PadButton}" Content="Forward" Grid.Column="2" FontSize="13" />
+                        </Grid>
+                        <Grid ColumnDefinitions="*,*" Height="42">
+                            <Button x:Name="MenuButton" Theme="{StaticResource PadButton}" Content="Menu" Margin="0,0,6,0" />
+                            <Button x:Name="SearchButton" Theme="{StaticResource PadButton}" Content="Search" Grid.Column="1" Margin="6,0,0,0" />
+                        </Grid>
+                        <TextBlock x:Name="LastKey"
+                                   Text="Buttons wake up once the Chromecast subscribes."
+                                   Foreground="#6E675C"
+                                   FontSize="12"
+                                   TextAlignment="Center"
+                                   TextWrapping="Wrap" />
+                    </StackPanel>
+                </Border>
+        </Grid>
+    </DockPanel>
+</Window>
