@@ -1,0 +1,310 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		A10000000000000000000021 /* CastDeskRemoteApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000011 /* CastDeskRemoteApp.swift */; };
+		A10000000000000000000022 /* RemoteSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000012 /* RemoteSession.swift */; };
+		A10000000000000000000023 /* HidPeripheral.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000013 /* HidPeripheral.swift */; };
+		A10000000000000000000024 /* RemoteView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000014 /* RemoteView.swift */; };
+		A10000000000000000000025 /* ConsumerButtons.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000019 /* ConsumerButtons.swift */; };
+		A10000000000000000000026 /* RemoteKeyboard.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1000000000000000000001A /* RemoteKeyboard.swift */; };
+		A10000000000000000000027 /* HidReportSizer.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1000000000000000000001B /* HidReportSizer.swift */; };
+		A10000000000000000000028 /* HidDescriptor.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1000000000000000000001C /* HidDescriptor.swift */; };
+		A10000000000000000000029 /* HidReports.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1000000000000000000001D /* HidReports.swift */; };
+		A1000000000000000000002A /* UsKeyboardLayout.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1000000000000000000001E /* UsKeyboardLayout.swift */; };
+		A1000000000000000000002D /* RemoteInputError.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1000000000000000000001F /* RemoteInputError.swift */; };
+		A1000000000000000000002B /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000018 /* Assets.xcassets */; };
+		A1000000000000000000002C /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000016 /* PrivacyInfo.xcprivacy */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		A10000000000000000000010 /* CastDeskRemote.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = CastDeskRemote.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		A10000000000000000000011 /* CastDeskRemoteApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CastDeskRemoteApp.swift; sourceTree = "<group>"; };
+		A10000000000000000000012 /* RemoteSession.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RemoteSession.swift; sourceTree = "<group>"; };
+		A10000000000000000000013 /* HidPeripheral.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HidPeripheral.swift; sourceTree = "<group>"; };
+		A10000000000000000000014 /* RemoteView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RemoteView.swift; sourceTree = "<group>"; };
+		A10000000000000000000015 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		A10000000000000000000016 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		A10000000000000000000017 /* CastDeskRemote.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = CastDeskRemote.entitlements; sourceTree = "<group>"; };
+		A10000000000000000000018 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		A10000000000000000000019 /* ConsumerButtons.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConsumerButtons.swift; sourceTree = "<group>"; };
+		A1000000000000000000001A /* RemoteKeyboard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RemoteKeyboard.swift; sourceTree = "<group>"; };
+		A1000000000000000000001B /* HidReportSizer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HidReportSizer.swift; sourceTree = "<group>"; };
+		A1000000000000000000001C /* HidDescriptor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HidDescriptor.swift; sourceTree = "<group>"; };
+		A1000000000000000000001D /* HidReports.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HidReports.swift; sourceTree = "<group>"; };
+		A1000000000000000000001E /* UsKeyboardLayout.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UsKeyboardLayout.swift; sourceTree = "<group>"; };
+		A1000000000000000000001F /* RemoteInputError.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RemoteInputError.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		A10000000000000000000008 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		A10000000000000000000003 = {
+			isa = PBXGroup;
+			children = (
+				A10000000000000000000004 /* CastDeskRemote */,
+				A10000000000000000000005 /* CastDeskRemoteCore */,
+				A10000000000000000000006 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		A10000000000000000000004 /* CastDeskRemote */ = {
+			isa = PBXGroup;
+			children = (
+				A10000000000000000000011 /* CastDeskRemoteApp.swift */,
+				A10000000000000000000012 /* RemoteSession.swift */,
+				A10000000000000000000013 /* HidPeripheral.swift */,
+				A10000000000000000000014 /* RemoteView.swift */,
+				A10000000000000000000015 /* Info.plist */,
+				A10000000000000000000016 /* PrivacyInfo.xcprivacy */,
+				A10000000000000000000017 /* CastDeskRemote.entitlements */,
+				A10000000000000000000018 /* Assets.xcassets */,
+			);
+			path = CastDeskRemote;
+			sourceTree = "<group>";
+		};
+		A10000000000000000000005 /* CastDeskRemoteCore */ = {
+			isa = PBXGroup;
+			children = (
+				A10000000000000000000019 /* ConsumerButtons.swift */,
+				A1000000000000000000001A /* RemoteKeyboard.swift */,
+				A1000000000000000000001B /* HidReportSizer.swift */,
+				A1000000000000000000001C /* HidDescriptor.swift */,
+				A1000000000000000000001D /* HidReports.swift */,
+				A1000000000000000000001E /* UsKeyboardLayout.swift */,
+				A1000000000000000000001F /* RemoteInputError.swift */,
+			);
+			path = Sources/CastDeskRemoteCore;
+			sourceTree = "<group>";
+		};
+		A10000000000000000000006 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				A10000000000000000000010 /* CastDeskRemote.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		A10000000000000000000002 /* CastDeskRemote */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A1000000000000000000000B /* Build configuration list for PBXNativeTarget "CastDeskRemote" */;
+			buildPhases = (
+				A10000000000000000000007 /* Sources */,
+				A10000000000000000000008 /* Frameworks */,
+				A10000000000000000000009 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = CastDeskRemote;
+			productName = CastDeskRemote;
+			productReference = A10000000000000000000010 /* CastDeskRemote.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		A10000000000000000000001 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastUpgradeCheck = 2610;
+				TargetAttributes = {
+					A10000000000000000000002 = {
+						CreatedOnToolsVersion = 16.0;
+					};
+				};
+			};
+			buildConfigurationList = A1000000000000000000000A /* Build configuration list for PBXProject "CastDeskRemote" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = A10000000000000000000003;
+			productRefGroup = A10000000000000000000006 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				A10000000000000000000002 /* CastDeskRemote */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		A10000000000000000000009 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A1000000000000000000002B /* Assets.xcassets in Resources */,
+				A1000000000000000000002C /* PrivacyInfo.xcprivacy in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		A10000000000000000000007 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A10000000000000000000021 /* CastDeskRemoteApp.swift in Sources */,
+				A10000000000000000000022 /* RemoteSession.swift in Sources */,
+				A10000000000000000000023 /* HidPeripheral.swift in Sources */,
+				A10000000000000000000024 /* RemoteView.swift in Sources */,
+				A10000000000000000000025 /* ConsumerButtons.swift in Sources */,
+				A10000000000000000000026 /* RemoteKeyboard.swift in Sources */,
+				A10000000000000000000027 /* HidReportSizer.swift in Sources */,
+				A10000000000000000000028 /* HidDescriptor.swift in Sources */,
+				A10000000000000000000029 /* HidReports.swift in Sources */,
+				A1000000000000000000002A /* UsKeyboardLayout.swift in Sources */,
+				A1000000000000000000002D /* RemoteInputError.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		A1000000000000000000000C /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		A1000000000000000000000D /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+				VALIDATE_PRODUCT = NO;
+			};
+			name = Release;
+		};
+		A1000000000000000000000E /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = CastDeskRemote/CastDeskRemote.entitlements;
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Manual;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 8285PAZVAJ;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = CastDeskRemote/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = app.huckleberry924.eggplant2517;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		A1000000000000000000000F /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = CastDeskRemote/CastDeskRemote.entitlements;
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Manual;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 8285PAZVAJ;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = CastDeskRemote/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = app.huckleberry924.eggplant2517;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		A1000000000000000000000A /* Build configuration list for PBXProject "CastDeskRemote" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A1000000000000000000000C /* Debug */,
+				A1000000000000000000000D /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		A1000000000000000000000B /* Build configuration list for PBXNativeTarget "CastDeskRemote" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A1000000000000000000000E /* Debug */,
+				A1000000000000000000000F /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = A10000000000000000000001 /* Project object */;
+}

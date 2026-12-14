@@ -1,8 +1,8 @@
 # Cast Desk Remote
 
-A Windows app that turns a PC into the Bluetooth remote for a Chromecast with Google TV. It is meant for a factory unit that is not on Wi-Fi yet, and for a Chromecast whose remote is missing.
+A Bluetooth remote for a Chromecast with Google TV. The Windows app runs on a PC. The iPhone app is the same remote for iOS 27, signed with a development profile and sideloaded. It is meant for a factory unit that is not on Wi-Fi yet, and for a Chromecast whose remote is missing.
 
-The white remote is a Bluetooth Low Energy keyboard. The Chromecast connects to it. This app advertises the PC in that same role and sends D-pad, OK, Back, Home, volume, and media keys. The box at the bottom types a Wi-Fi password into whatever text field is open on the TV.
+The white remote is a Bluetooth Low Energy keyboard. The Chromecast connects to it. These apps advertise in that same role and send D-pad, OK, Back, Home, volume, and media keys. The box at the bottom types a Wi-Fi password into whatever text field is open on the TV.
 
 ## Run it
 
@@ -28,7 +28,32 @@ The original remote talks to the Chromecast over Bluetooth and to the television
 
 The PC's Bluetooth adapter must support the Low Energy peripheral role. The activity log says so when it does not. A different USB Bluetooth adapter is the fix in that case. Google TV also ignores peripherals that do not advertise a remote or keyboard appearance. The app broadcasts appearance `0x0180` (generic remote control). If Windows drops that broadcast, the log says the appearance broadcast did not start.
 
-## Build
+## iPhone on iOS 27
+
+The Xcode project is in `ios/`. The bundle id is `app.huckleberry924.eggplant2517`. That is the app id on the development profile for team `8285PAZVAJ`. The profile covers one device and is valid through April 9, 2027. The signed app installs when the bundle id stays that value.
+
+iOS 27 can advertise the HID service and the name Cast Remote. Appearance `0x0180` is outside what an app can put in the advertisement, and Google TV uses that value when it lists remotes, so the Chromecast may skip the phone. The Windows app broadcasts that flag. Leave the iPhone app in the foreground with the screen awake. iOS stops advertising when the app leaves the screen. Developer Mode has to be on under Settings, Privacy & Security.
+
+Archive the IPA on a Mac with Xcode 26 or newer:
+
+```bash
+cd ios
+./build-unsigned-ipa.sh
+P12_PASSWORD='the-p12-password' ./sign-ipa.sh /path/to/cert.p12 /path/to/profile.mobileprovision build/CastDeskRemote-unsigned.ipa
+```
+
+Install `ios/build/CastDeskRemote-unsigned-signed.ipa` with the signer you already use. Keep the `.p12` and the `.mobileprovision` on your machine. The password is read from `P12_PASSWORD` and is not stored in this repository.
+
+On Linux, `sign-ipa.sh` uses [zsign](https://github.com/zhlynn/zsign) when it is installed. On a Mac it uses `codesign` and a temporary keychain.
+
+The HID report map and the US keymap are checked with:
+
+```bash
+cd ios
+swift test
+```
+
+## Build the Windows app
 
 The SDK is .NET 10.
 

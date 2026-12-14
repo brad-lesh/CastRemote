@@ -4,3 +4,11 @@ dist/
 .vs/
 *.user
 *.suo
+ios/build/
+*.p12
+*.mobileprovision
+*.xcuserstate
+xcuserdata/
+DerivedData/
+.swiftpm/
+.build/
