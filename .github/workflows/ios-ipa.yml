@@ -1,0 +1,60 @@
+name: iOS IPA
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "ios/**"
+      - ".github/workflows/ios-ipa.yml"
+
+jobs:
+  ipa:
+    runs-on: macos-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Show the Xcode version
+        run: xcodebuild -version
+
+      - name: Build the unsigned IPA
+        run: |
+          chmod +x ios/build-unsigned-ipa.sh ios/sign-ipa.sh
+          ios/build-unsigned-ipa.sh
+
+      - name: Decide whether signing secrets are present
+        id: secrets
+        env:
+          P12_B64: ${{ secrets.IOS_P12_BASE64 }}
+          PROVISION_B64: ${{ secrets.IOS_PROVISION_BASE64 }}
+          P12_PASSWORD: ${{ secrets.IOS_P12_PASSWORD }}
+        run: |
+          if [ -n "$P12_B64" ] && [ -n "$PROVISION_B64" ] && [ -n "$P12_PASSWORD" ]; then
+            echo "present=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "present=false" >> "$GITHUB_OUTPUT"
+            echo "Signing secrets are absent. The unsigned IPA is the artifact."
+          fi
+
+      - name: Sign with the distribution identity
+        if: steps.secrets.outputs.present == 'true'
+        env:
+          P12_B64: ${{ secrets.IOS_P12_BASE64 }}
+          PROVISION_B64: ${{ secrets.IOS_PROVISION_BASE64 }}
+          P12_PASSWORD: ${{ secrets.IOS_P12_PASSWORD }}
+        run: |
+          python3 -c 'import base64,os,pathlib; pathlib.Path(os.environ["RUNNER_TEMP"]+"/app.p12").write_bytes(base64.b64decode(os.environ["P12_B64"]))'
+          python3 -c 'import base64,os,pathlib; pathlib.Path(os.environ["RUNNER_TEMP"]+"/app.mobileprovision").write_bytes(base64.b64decode(os.environ["PROVISION_B64"]))'
+          ios/sign-ipa.sh "$RUNNER_TEMP/app.p12" "$RUNNER_TEMP/app.mobileprovision" \
+            ios/build/CastDeskRemote-unsigned.ipa ios/build/CastDeskRemote-signed.ipa
+          rm -f "$RUNNER_TEMP/app.p12" "$RUNNER_TEMP/app.mobileprovision"
+
+      - name: Upload the IPA
+        uses: actions/upload-artifact@v4
+        with:
+          name: CastDeskRemote-ipa
+          path: |
+            ios/build/CastDeskRemote-unsigned.ipa
+            ios/build/CastDeskRemote-signed.ipa
+          if-no-files-found: error
