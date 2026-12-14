@@ -160,7 +160,7 @@ struct RemoteView: View {
         3. When the status says the Chromecast is connected, use the pad. Volume here is the Chromecast's own volume. Many TVs follow it over HDMI-CEC.
         4. For Wi-Fi, highlight the password field on the TV and press OK. Type the password below, then Send to Chromecast. Characters are a US keyboard.
         5. Leave this app open and the screen on. iOS 27 stops the remote when you leave it.
-        6. iOS 27 advertises the name Cast Remote and the HID service. Appearance 0x0180 is outside what an app can put in the advertisement, and Google TV uses that value when it lists remotes. If the Chromecast skips the phone, turn off encrypted pairing, start again, and power-cycle the Chromecast. The Windows app can broadcast that flag.
+        6. Stay on the TV screen that says Searching for accessories. That screen lists a device only when one Bluetooth packet contains both the HID service and appearance 0x0180. iOS 27 can advertise the name Cast Remote and the HID service. It cannot put appearance 0x0180 in that packet, so a G454V will usually leave this iPhone off the list. The Windows app sends both values in one packet.
         """
     }
 

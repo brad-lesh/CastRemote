@@ -18,9 +18,6 @@ namespace CastDeskRemote;
 [SupportedOSPlatform("windows10.0.19041.0")]
 public sealed class ChromecastBleLink : IChromecastLink
 {
-    private const ushort GenericRemoteControlAppearance = 0x0180;
-    private const byte AppearanceAdType = 0x19;
-
     private readonly object _gate = new();
     private readonly SemaphoreSlim _send = new(1, 1);
     private string[] _hosts = [];
@@ -47,6 +44,7 @@ public sealed class ChromecastBleLink : IChromecastLink
     public RemoteLinkState State { get; private set; } = RemoteLinkState.Off;
     public string Detail { get; private set; } = "Remote is off.";
     public string PcName { get; } = Environment.MachineName;
+    public string DiscoveryName { get; } = RemoteAdvertisement.LocalName;
 
     public IReadOnlyList<string> Hosts
     {
@@ -85,7 +83,7 @@ public sealed class ChromecastBleLink : IChromecastLink
                 return;
             }
 
-            var ready = $"Bluetooth is ready. The Chromecast should list this PC as {PcName}.";
+            var ready = $"Bluetooth is ready. On Searching for accessories, look for {DiscoveryName}.";
             Log(ready);
             if (State is RemoteLinkState.Off or RemoteLinkState.Failed)
                 SetState(RemoteLinkState.Off, ready);
@@ -135,7 +133,7 @@ public sealed class ChromecastBleLink : IChromecastLink
 
             StartAppearanceBroadcast();
             _advertisingDetail =
-                $"Advertising as a remote. Leave the Chromecast on its pairing screen. It should list this PC as {PcName}.";
+                $"Advertising as {DiscoveryName}. Leave the Chromecast on Searching for accessories.";
             Log(_advertisingDetail);
             if (requireEncryption)
             {
@@ -454,37 +452,44 @@ public sealed class ChromecastBleLink : IChromecastLink
 
     private void StartAppearanceBroadcast()
     {
+        StopAppearancePublisher();
         try
         {
-            if (_appearance is null)
+            _appearance = CreateAppearancePublisher();
+            _appearance.StatusChanged += (_, args) =>
             {
-                _appearance = new BluetoothLEAdvertisementPublisher();
-                _appearance.Advertisement.Flags = BluetoothLEAdvertisementFlags.GeneralDiscoverableMode;
-                var writer = new DataWriter { ByteOrder = ByteOrder.LittleEndian };
-                writer.WriteUInt16(GenericRemoteControlAppearance);
-                _appearance.Advertisement.DataSections.Add(
-                    new BluetoothLEAdvertisementDataSection(AppearanceAdType, writer.DetachBuffer()));
-                writer.Dispose();
-                _appearance.StatusChanged += (_, args) =>
+                Log($"Remote packet: {args.Status} ({args.Error}).");
+                if (args.Status == BluetoothLEAdvertisementPublisherStatus.Started)
                 {
-                    Log($"Remote-control appearance broadcast: {args.Status} ({args.Error}).");
-                    if (args.Status == BluetoothLEAdvertisementPublisherStatus.Started)
-                    {
-                        Log("Broadcasting Bluetooth appearance 0x0180 (generic remote control). Google TV uses that flag to list this PC with remotes.");
-                    }
-                    else if (args.Status == BluetoothLEAdvertisementPublisherStatus.Aborted)
-                    {
-                        Log("The appearance broadcast did not start. Google TV may ignore this PC because an HID advertisement without an appearance is an unclassified peripheral.");
-                    }
-                };
-            }
-
+                    Log("Advertising Cast Remote with HID 1812 and appearance 0x0180 in one packet. The Windows API used here cannot mark that packet connectable. The G454V screen reads appearance from the advertisement it can connect to, and that advertisement still has no appearance field.");
+                    _advertisingDetail = $"Advertising as {DiscoveryName}. Stay on Searching for accessories. If it is missing, Windows left appearance off the connectable packet.";
+                    PublishLinkState();
+                }
+                else if (args.Status == BluetoothLEAdvertisementPublisherStatus.Aborted)
+                {
+                    Log("The HID and appearance packet did not start. The connectable advertisement has no appearance, so the G454V screen hides this PC.");
+                }
+            };
             _appearance.Start();
         }
         catch (Exception ex)
         {
-            Log("Could not broadcast the remote-control appearance. " + ex.Message);
+            Log("Could not broadcast HID and appearance together. " + ex.Message);
         }
+    }
+
+    private static BluetoothLEAdvertisementPublisher CreateAppearancePublisher()
+    {
+        var advertisement = new BluetoothLEAdvertisement();
+        foreach (var field in RemoteAdvertisement.Fields)
+        {
+            var writer = new DataWriter();
+            writer.WriteBytes(field.Value);
+            advertisement.DataSections.Add(new BluetoothLEAdvertisementDataSection(field.Type, writer.DetachBuffer()));
+            writer.Dispose();
+        }
+
+        return new BluetoothLEAdvertisementPublisher(advertisement);
     }
 
     private void OnSubscribed(GattLocalCharacteristic sender, object args)
@@ -619,10 +624,20 @@ public sealed class ChromecastBleLink : IChromecastLink
             Log(ex.Message);
         }
 
+        StopAppearancePublisher();
+    }
+
+    private void StopAppearancePublisher()
+    {
+        var publisher = _appearance;
+        _appearance = null;
+        if (publisher is null)
+            return;
+
         try
         {
-            if (_appearance?.Status == BluetoothLEAdvertisementPublisherStatus.Started)
-                _appearance.Stop();
+            if (publisher.Status == BluetoothLEAdvertisementPublisherStatus.Started)
+                publisher.Stop();
         }
         catch (Exception ex)
         {

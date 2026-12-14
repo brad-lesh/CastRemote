@@ -14,6 +14,7 @@ public interface IChromecastLink : IDisposable
     RemoteLinkState State { get; }
     string Detail { get; }
     string PcName { get; }
+    string DiscoveryName { get; }
     IReadOnlyList<string> Hosts { get; }
 
     event EventHandler? Changed;

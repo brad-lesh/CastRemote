@@ -94,4 +94,26 @@ public class HidAndKeyboardTests
     {
         Assert.Throws<ArgumentException>(() => HidReports.Consumer("YouTube"));
     }
+
+    [Fact]
+    public void Discovery_packet_carries_hid_and_remote_appearance_together()
+    {
+        var payload = RemoteAdvertisement.LegacyPayload();
+        Assert.True(payload.Length <= 31, $"payload is {payload.Length} bytes");
+        Assert.True(Contains(payload, [0x03, 0x12, 0x18]));
+        Assert.True(Contains(payload, [0x03, 0x19, 0x80, 0x01]));
+        Assert.True(Contains(payload, System.Text.Encoding.UTF8.GetBytes(RemoteAdvertisement.LocalName)));
+        Assert.Equal("Cast Remote", RemoteAdvertisement.LocalName);
+    }
+
+    private static bool Contains(byte[] haystack, byte[] needle)
+    {
+        for (var index = 0; index <= haystack.Length - needle.Length; index++)
+        {
+            if (haystack.AsSpan(index, needle.Length).SequenceEqual(needle))
+                return true;
+        }
+
+        return false;
+    }
 }

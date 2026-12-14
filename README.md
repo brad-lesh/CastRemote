@@ -26,7 +26,9 @@ The small button on the Chromecast, beside the HDMI plug, opens pairing again if
 
 The original remote talks to the Chromecast over Bluetooth and to the television over infrared. This app is the Bluetooth half. Television power and volume that the white remote sends by infrared stay on the TV's own remote. Volume in this app is the Chromecast's own volume, which many TVs follow over HDMI-CEC. Voice search is not included.
 
-The PC's Bluetooth adapter must support the Low Energy peripheral role. The activity log says so when it does not. A different USB Bluetooth adapter is the fix in that case. Google TV also ignores peripherals that do not advertise a remote or keyboard appearance. The app broadcasts appearance `0x0180` (generic remote control). If Windows drops that broadcast, the log says the appearance broadcast did not start.
+The PC's Bluetooth adapter must support the Low Energy peripheral role. The activity log says so when it does not. A different USB Bluetooth adapter is the fix in that case.
+
+The G454V screen that says "Searching for accessories" keeps a Bluetooth report only when that one report contains both the HID service `1812` and appearance `0x0180`. The app advertises those together under the name Cast Remote. Windows may refuse a second connectable advertisement. When it does, the log says the combined packet is non-connectable, and that screen can still hide the PC. iOS 27 can advertise the HID service and the name, and it cannot put appearance `0x0180` in the advertisement, so the same screen usually leaves the iPhone off the list.
 
 ## iPhone on iOS 27
 
@@ -47,6 +49,8 @@ Install `ios/build/CastDeskRemote-unsigned-signed.ipa`, or upload `ios/build/Cas
 Pair the development `.p12` with the development profile, or the distribution `.p12` with the distribution profile. Both profiles include that iPhone. `sign-ipa.sh` keeps the debugger entitlement only when the profile is a development profile. The password is read from `P12_PASSWORD` and is not stored in this repository. Keep the `.p12` and the `.mobileprovision` on your machine.
 
 On Linux, `sign-ipa.sh` uses [zsign](https://github.com/zhlynn/zsign) when it is installed. On a Mac it uses `codesign` and a temporary keychain.
+
+`.github/workflows/ios-ipa.yml` builds that unsigned IPA on a GitHub-hosted Mac runner, and signs it when the repository secrets `IOS_P12_BASE64`, `IOS_PROVISION_BASE64`, and `IOS_P12_PASSWORD` are set. Those values stay in GitHub secrets. They are not files in this repository.
 
 The HID report map and the US keymap are checked with:
 

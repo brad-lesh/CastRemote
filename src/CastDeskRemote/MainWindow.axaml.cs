@@ -39,7 +39,7 @@ public partial class MainWindow : Window
             await SendTextAsync();
         };
         Deactivated += OnDeactivated;
-        PcLine.Text = "The Chromecast lists this PC by its Bluetooth name, usually " + _link.PcName + ".";
+        PcLine.Text = "On Searching for accessories, look for " + _link.DiscoveryName + ". Windows also broadcasts this PC as " + _link.PcName + ", and that entry has no remote appearance.";
         ApplyState();
     }
 

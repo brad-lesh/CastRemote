@@ -230,8 +230,8 @@ final class HidPeripheral: NSObject, CBPeripheralManagerDelegate {
             return
         }
         if shortAdvertisement {
-            log("Advertising Cast Remote with HID service 1812. iOS 27 cannot include appearance 0x0180, so Google TV may ignore this phone. The Windows app can broadcast that flag.")
-            emit(.advertising, "Advertising. Look for Cast Remote on the Chromecast.")
+            log("Advertising Cast Remote with HID service 1812. The G454V Searching for accessories screen requires appearance 0x0180 in that same packet. iOS 27 cannot send it, so the TV will usually leave this iPhone off the list. The Windows app sends both values together.")
+            emit(.advertising, "Advertising. The G454V accessory screen usually hides this iPhone because iOS cannot send appearance 0x0180.")
         } else {
             emit(.advertising, "Advertising, with the HID service in the long form Google TV usually ignores.")
         }

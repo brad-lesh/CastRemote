@@ -1,3 +1,5 @@
+using CastDeskRemote.Core;
+
 namespace CastDeskRemote;
 
 /// <summary>
@@ -12,6 +14,7 @@ public sealed class WindowsOnlyLink : IChromecastLink
     public RemoteLinkState State { get; private set; } = RemoteLinkState.Off;
     public string Detail { get; private set; } = Message;
     public string PcName { get; } = Environment.MachineName;
+    public string DiscoveryName { get; } = RemoteAdvertisement.LocalName;
     public IReadOnlyList<string> Hosts { get; private set; } = [];
 
     public event EventHandler? Changed;
