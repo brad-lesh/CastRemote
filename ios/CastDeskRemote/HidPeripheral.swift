@@ -37,6 +37,22 @@ final class HidPeripheral: NSObject, CBPeripheralManagerDelegate {
     private var pendingConsumer: [UInt8]?
     private var protocolMode: UInt8 = HidDescriptor.reportProtocol
 
+    /// Reads the radio without advertising. Safe to call once the window is on screen.
+    func watchRadio() {
+        queue.async {
+            if let manager = self.manager {
+                self.reportIdleRadio(manager)
+                return
+            }
+            let manager = CBPeripheralManager(
+                delegate: self,
+                queue: self.queue,
+                options: [CBPeripheralManagerOptionShowPowerAlertKey: false]
+            )
+            self.manager = manager
+        }
+    }
+
     func start(requireEncryption: Bool) {
         queue.async {
             if let manager = self.manager, self.createdWithEncryption == requireEncryption {
@@ -44,9 +60,16 @@ final class HidPeripheral: NSObject, CBPeripheralManagerDelegate {
                 self.log(requireEncryption
                     ? "Encrypted pairing is on. If the iPhone asks to pair, tap Pair."
                     : "Encrypted pairing is off.")
-                if manager.state == .poweredOn, self.servicesAdded {
-                    self.beginAdvertising(manager)
+                if manager.state == .poweredOn {
+                    if self.servicesAdded {
+                        self.beginAdvertising(manager)
+                    } else {
+                        self.servicesAdded = true
+                        self.emit(.starting, "Starting Bluetooth…")
+                        manager.add(self.makeHidService(includeConsumer: true))
+                    }
                 } else {
+                    self.reportIdleRadio(manager)
                     self.emit(.starting, "Starting Bluetooth…")
                 }
                 return
@@ -160,7 +183,10 @@ final class HidPeripheral: NSObject, CBPeripheralManagerDelegate {
     func peripheralManagerDidUpdateState(_ peripheral: CBPeripheralManager) {
         switch peripheral.state {
         case .poweredOn:
-            guard wantsAdvertising else { return }
+            guard wantsAdvertising else {
+                reportIdleRadio(peripheral)
+                return
+            }
             if servicesAdded {
                 beginAdvertising(peripheral)
                 return
@@ -168,7 +194,7 @@ final class HidPeripheral: NSObject, CBPeripheralManagerDelegate {
             servicesAdded = true
             peripheral.add(makeHidService(includeConsumer: true))
         case .poweredOff:
-            emit(.failed, "Bluetooth is off. Turn it on in Settings.")
+            emit(wantsAdvertising ? .failed : .off, "Bluetooth is off. Turn it on in Settings.")
         case .unauthorized:
             emit(.failed, "Bluetooth permission is off for Cast Desk Remote. Allow it in Settings, Privacy & Security, Bluetooth.")
         case .unsupported:
@@ -176,11 +202,30 @@ final class HidPeripheral: NSObject, CBPeripheralManagerDelegate {
         case .resetting:
             servicesAdded = false
             subscribers = 0
-            log("Bluetooth reset. The remote starts again when Bluetooth is back.")
+            emit(.off, "Bluetooth is resetting.")
         case .unknown:
-            break
+            emit(.off, "Bluetooth is starting.")
         @unknown default:
-            log("Bluetooth reported a state this app does not handle yet.")
+            emit(.off, "Bluetooth reported a state this app does not handle yet.")
+        }
+    }
+
+    private func reportIdleRadio(_ peripheral: CBPeripheralManager) {
+        switch peripheral.state {
+        case .poweredOn:
+            emit(.off, "Bluetooth is on.")
+        case .poweredOff:
+            emit(.off, "Bluetooth is off. Turn it on in Settings.")
+        case .unauthorized:
+            emit(.failed, "Bluetooth permission is off for Cast Desk Remote. Allow it in Settings, Privacy & Security, Bluetooth.")
+        case .unsupported:
+            emit(.failed, "This iPhone cannot advertise as a Bluetooth peripheral.")
+        case .resetting:
+            emit(.off, "Bluetooth is resetting.")
+        case .unknown:
+            emit(.off, "Bluetooth is starting.")
+        @unknown default:
+            emit(.off, "Bluetooth reported a state this app does not handle yet.")
         }
     }
 

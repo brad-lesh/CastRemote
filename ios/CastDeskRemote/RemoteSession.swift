@@ -8,7 +8,7 @@ final class RemoteSession {
     private let peripheral = HidPeripheral()
 
     var state: LinkState = .off
-    var status = "Remote is off."
+    var status = "Cast Desk Remote is open. Reading Bluetooth."
     var logLines: [String] = []
     var requireEncryption = true
     var sending = false
@@ -40,6 +40,10 @@ final class RemoteSession {
                 self?.append(line)
             }
         }
+    }
+
+    func watchRadio() {
+        peripheral.watchRadio()
     }
 
     func togglePower() {

@@ -20,6 +20,7 @@
 		A1000000000000000000002D /* RemoteInputError.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1000000000000000000001F /* RemoteInputError.swift */; };
 		A1000000000000000000002B /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000018 /* Assets.xcassets */; };
 		A1000000000000000000002C /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000016 /* PrivacyInfo.xcprivacy */; };
+		A1000000000000000000002E /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000020 /* LaunchScreen.storyboard */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -39,6 +40,7 @@
 		A1000000000000000000001D /* HidReports.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HidReports.swift; sourceTree = "<group>"; };
 		A1000000000000000000001E /* UsKeyboardLayout.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UsKeyboardLayout.swift; sourceTree = "<group>"; };
 		A1000000000000000000001F /* RemoteInputError.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RemoteInputError.swift; sourceTree = "<group>"; };
+		A10000000000000000000020 /* LaunchScreen.storyboard */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; path = LaunchScreen.storyboard; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -69,6 +71,7 @@
 				A10000000000000000000013 /* HidPeripheral.swift */,
 				A10000000000000000000014 /* RemoteView.swift */,
 				A10000000000000000000015 /* Info.plist */,
+				A10000000000000000000020 /* LaunchScreen.storyboard */,
 				A10000000000000000000016 /* PrivacyInfo.xcprivacy */,
 				A10000000000000000000017 /* CastDeskRemote.entitlements */,
 				A10000000000000000000018 /* Assets.xcassets */,
@@ -157,6 +160,7 @@
 			files = (
 				A1000000000000000000002B /* Assets.xcassets in Resources */,
 				A1000000000000000000002C /* PrivacyInfo.xcprivacy in Resources */,
+				A1000000000000000000002E /* LaunchScreen.storyboard in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

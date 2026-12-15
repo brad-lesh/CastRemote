@@ -12,6 +12,7 @@ private enum DeskColor {
 
 struct RemoteView: View {
     @Bindable var session: RemoteSession
+    @Environment(\.scenePhase) private var scenePhase
     @State private var password = ""
     @State private var hidePassword = true
 
@@ -29,6 +30,16 @@ struct RemoteView: View {
             }
         }
         .background(DeskColor.page)
+        .onAppear {
+            session.watchRadio()
+        }
+        .onChange(of: scenePhase) { _, phase in
+            if phase == .active {
+                session.resumeIfNeeded()
+            } else if phase == .background {
+                session.noteBackground()
+            }
+        }
         .safeAreaInset(edge: .bottom, spacing: 0) {
             passwordBar
         }
