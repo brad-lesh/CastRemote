@@ -105,9 +105,11 @@ cp "$PROFILE" "$APP/embedded.mobileprovision"
 security create-keychain -p temp "$KEYCHAIN"
 security set-keychain-settings -lut 3600 "$KEYCHAIN"
 security unlock-keychain -p temp "$KEYCHAIN"
-security import "$P12" -k "$KEYCHAIN" -P "$P12_PASSWORD" -T /usr/bin/codesign -T /usr/bin/security >/dev/null
+security list-keychains -d user -s "$KEYCHAIN" /Library/Keychains/System.keychain
+security default-keychain -s "$KEYCHAIN"
+security import "$P12" -k "$KEYCHAIN" -P "$P12_PASSWORD" -A -f pkcs12 -T /usr/bin/codesign -T /usr/bin/security >/dev/null
 security set-key-partition-list -S apple-tool:,apple:,codesign: -s -k temp "$KEYCHAIN" >/dev/null
-IDENTITY=$(security find-identity -v -p codesigning "$KEYCHAIN" | sed -n 's/.*"\(.*\)"/\1/p' | head -1)
+IDENTITY=$(security find-identity -v -p codesigning "$KEYCHAIN" | awk '/[0-9A-F]{40}/ { print $2; exit }')
 if [[ -z "$IDENTITY" ]]; then
   echo "The .p12 imported, and no code-signing identity was found in it." >&2
   exit 1
