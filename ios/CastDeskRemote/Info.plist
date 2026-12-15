@@ -30,11 +30,6 @@
 	<string>Cast Desk Remote uses Bluetooth so this iPhone can act as the remote for a Chromecast.</string>
 	<key>NSBluetoothPeripheralUsageDescription</key>
 	<string>Cast Desk Remote uses Bluetooth so this iPhone can act as the remote for a Chromecast.</string>
-	<key>UIApplicationSceneManifest</key>
-	<dict>
-		<key>UIApplicationSupportsMultipleScenes</key>
-		<false/>
-	</dict>
 	<key>UILaunchScreen</key>
 	<dict/>
 	<key>UIRequiredDeviceCapabilities</key>
